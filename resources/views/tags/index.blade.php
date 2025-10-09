@@ -1,0 +1,38 @@
+@include('partials.header')
+@include('partials.sidebar')
+<div class="container mt-3" style="margin-left: 200px;">
+    <div class="card shadow p-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="flex-grow-1 text-center m-0">Tags</h1>
+            <a href="{{ route('tags.create') }}" class="btn btn-success">Create New</a>
+        </div>
+        <table class="table table-hover text-center">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($tags as $tag)
+                <tr>
+                    <td>{{ $tag->name }}</td>
+                 <td>
+                        @if ($tag->active)
+                        <i class="fa-solid fa-circle-check text-success"></i>
+                        @else
+                        <i class="fa-solid fa-circle-xmark text-danger"></i>
+                        @endif
+                    </td>
+                    <td>
+                        <a href="{{ route('tags.show', $tag) }}" class="btn btn-info btn-sm">View</a>
+                        <a href="{{ route('tags.edit', $tag) }}" class="btn btn-primary btn-sm">Edit</a>
+                       
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+</div>
